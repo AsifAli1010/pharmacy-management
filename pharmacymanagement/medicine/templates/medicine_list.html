@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medicine List</title>
+</head>
+<body>
+
+
+    <h1>Medicine List</h1>
+
+    <a href="{% url 'add_medicine' %}">Add Medicine</a>
+
+    <ul>
+        {% for med in meds %}
+            <li>
+                {{ med.product_name }} by {{ med.produced_by }} {{med.price}} ({{ med.manufacture_date }})
+                <a href="{% url 'update_medicine' med.pk %}">Edit</a>
+                <a href="{% url 'delete_medicine' med.pk %}">Delete</a>
+            </li>
+        {% endfor %}
+
+
+    </ul>
+
+</body>
+</html>
